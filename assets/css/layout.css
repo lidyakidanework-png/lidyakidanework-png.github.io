@@ -1,0 +1,154 @@
+/* --Sidebar container --*/
+.sidebar{
+    position: fixed;
+    top:16px;
+    left: 16px;
+    botttom: 16px;
+    width: 72px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(16, 24, 39, 0.82);
+    border: 1px solid rgba(248,245,248,0.08);
+    border-radius: 24px;
+    backdrop-filter: blur(14px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: width 0.3s ease;
+    z-index: 10;
+
+}
+
+.sidebar:hover,
+.sidebr:focus-within {
+    width: 232px
+}
+
+/*--my LK logo--*/
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 6px 12px;
+    color: var(--color-white);
+    text-decoration: none;
+    white-space: nowrap;
+
+}
+
+.brand-mark {
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var (--color-navy);
+    background:linear-gradient(135deg, var(--color-blush), var(--color-lavender) 55%, var(--color-cyan));
+
+}
+/*--My Links --*/
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+}
+
+.nav-link {
+    position: relative;
+    display:flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    color: var(--texted-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 0.2s,color 0.2s;
+}
+
+.nav-link svg {
+    flex:0 0 20px;
+}
+
+.nav-link:hover {
+    background: rgba(248, 245,248, 0.06);
+    color: var(--color-white);
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;   
+}
+
+/*--Active page: pink indicator--*/
+.nav-link.active {
+    color: var(--color-white);
+    background: rgba(243, 169, 200, 0.12);
+}
+
+.nav-link.active::before {
+    content:"";
+    position: absolute;
+    left: -10px;
+    top 11px;
+    bottom: 11px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--color-blush);
+    box-shadow: 0 0 12px var(--color-blush);
+}
+.nav-link.active svg {
+    color: var(--color-blush);
+}
+/*---Labels fade in when the sidebar expands--*/
+
+.nav-label{
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.sidebar:hover .nav-label,
+.sidebar:focus-within .nav-label {
+    opacity: 1;
+}
+
+.nav-divider {
+    height: 1px;
+    margin: 8px 6px;
+    background: rgba(248, 245, 248, 0.09);
+}
+
+/*---Page content sits to the right of the sidebar--*/
+.content {
+    margin-left: 104px;
+    padding: 32px 48px;
+}
+
+/*--Keep-open toggle --*/
+.sidebar-toggle {
+    margin-top: auto;
+    width: 100%;
+    border: 0;
+    background: none; 
+    font: inherit;
+    cursor: pointer;
+}
+
+.sidebar.pinned {
+    width: 232px;
+}
+
+.sidebar.pinned .nav-label {
+    opacity: 1;
+}
+

@@ -1,0 +1,17 @@
+:root {
+    /* Colors */
+    --color-navy: #0B1020;
+    --colo-dark-blue: #101827;
+    --color-electric-blue: #245BFF;
+    --color-blush: #F3A9C8;
+    --color-cyan: #63D9F5;
+    --color-lavender: #A78BFA;
+    --color-white: #F8F5F8;
+    --text-muted: rgba(248, 245, 248, 0.72);
+    
+    /* Fonts */
+
+--font-body: "Inter", systemui, sans-serif;
+--font-display: "Space Grotesk", "inter", sans-serif;
+
+}

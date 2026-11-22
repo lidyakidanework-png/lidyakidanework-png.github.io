@@ -1,0 +1,19 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--color-white);
+    background:
+    radial-gradient(900px 600px at 18% 8%, rgba(36, 91, 255, 0.28), transparent 60%),
+    radial-gradient(700px 500px at 88% 22%, rgba(167,139, 250, 0.2), transparent 60%),
+    radial-gradient(600px 420px at 70% 92%, rgba(243, 169, 200, 0.12), transparent 60%),
+    radial-gradient(600px 600px at 22% 88%, rgba(99, 217,245, 0.2), transparent 60%),
+    var(--color-navy);
+}
+h1 {
+    font-family: var(--font-display);
+}

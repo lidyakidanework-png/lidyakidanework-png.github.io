@@ -1,0 +1,98 @@
+/*--Buttons--*/
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+    outline: 2px solide var(--color-cyan);
+    outline-offset: 3px;
+}
+
+.btn-light {
+    background: var(--color-white);
+    color: var(--color-navy);
+}
+
+.btn-pink {
+    background: var(--color-blush);
+    color: var(--color-navy);
+}
+
+.btn-pink:hover {
+    box-shadow: 0 10px 30px rgba(243, 169, 200, 0.35);
+}
+
+.btn-ghost {
+    background: rgba(248,245,248,0.04);
+    color: var(--color-white);
+    border: 1px solid rgba(248,245,248,0.2);
+}
+
+/*---Small text styles--*/
+.eyebrow {
+    margin:0;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-cyan);
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--color-blush), var(--color-lavender) 50%, var(--color-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/*--Currently exploring" label--*/
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap 10px;
+    margin: 0;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(99, 217, 245, 0.08);
+    font-size: 13px;
+}
+
+.status-pill strong {
+    color: var(--color-cyan);
+}
+
+.pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(99, 217, 245, 0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(99, 217, 245, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(99, 217, 245,0); }
+}
+
+/* respect visitors who turn off animations */
+@media (perfers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
