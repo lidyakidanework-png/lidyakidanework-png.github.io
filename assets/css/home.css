@@ -70,3 +70,106 @@
     flex-wrap: wrap;
     gap: 12px;
 }
+
+/*--Focus areas--*/
+.focus {
+  margin-top: 80px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+/*--Select work--*/
+.work {
+  margin-top: 80px;
+}
+
+.section-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-blush);
+  text-decoration: none;
+}
+
+.section-link:hover {
+  color: var(--color-white);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+/* Only make the featured project wider on big screens */
+@media (min-width: 1000px) {
+  .project-card.featured {
+    grid-column: span 2;
+  }
+}
+
+/*--Contact Strip--*/
+.contact-strip {
+  margin-top: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 36px 40px;
+  border-radius: 30px;
+  border: 1px solid rgba(248, 245, 248, 0.1);
+  background: linear-gradient(120deg, rgba(36, 91, 255, 0.22), rgba(167, 139, 250, 0.16) 55%, rgba(243, 169, 200, 0.16));
+}
+
+.contact-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.contact-text {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.site-footer {
+  margin-top: 40px;
+  font-size: 12px;
+  color: var(--text-muted);
+}

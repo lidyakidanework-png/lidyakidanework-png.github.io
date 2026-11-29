@@ -3,7 +3,7 @@
     position: fixed;
     top:16px;
     left: 16px;
-    botttom: 16px;
+    bottom: 16px;
     width: 72px;
     padding: 14px 10px;
     display: flex;
@@ -100,7 +100,7 @@
     content:"";
     position: absolute;
     left: -10px;
-    top 11px;
+    top: 11px;
     bottom: 11px;
     width: 3px;
     border-radius: 3px;
