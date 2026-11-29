@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWS IAM GRC Risk Assessment | Lidya Kidane</title>
+    <meta
+      name="description"
+      content="Case study: a NIST SP 800-53 risk assessment of AWS IAM controls, with findings, a scored risk register, and a POA&M."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/case-study.css" />
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    
+    <nav class="sidebar" aria-label="Main navigation">
+          <a class="sidebar-brand" href="../index.html">
+            <span class="brand-mark">LK</span>
+            <span class="nav-label">Digital Frontier</span>
+          </a> 
+
+          <ul class="nav-list">
+            <li>
+                <a class="nav-link" href="../index.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+                    <span class="nav-label">Home</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link active" href="../projects.html" aria-current="page">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                    <span class="nav-label">Projects</span>
+                </a>
+            </li>
+
+            <li class="nav-divider" aria-hidden="true"></li>
+
+            <li>
+               <a class="nav-link" href="../cybersecurity.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> 
+          <span class="nav-label">Cybersecurity</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="../grc-risk.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>
+        <span class="nav-label">GRC &amp; Risk</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="../ai-innovation.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg>
+        <span class="nav-label">AI &amp; Innovation</span>
+      </a>
+    </li>
+
+    <li class="nav-divider" aria-hidden="true"></li>
+
+    <li>
+      <a class="nav-link" href="../about.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span class="nav-label">About Me</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="../resume.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        <span class="nav-label">Resume</span>
+      </a>  
+    </li>
+     <li>
+      <a class="nav-link" href="../contact.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6"/></svg>
+        <span class="nav-label">Contact</span>
+      </a>  
+    </li>
+          </ul>
+          <button class="nav-link sidebar-toggle" type="button" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width= "18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+            <span class="nav-label">Keep sidebar open</span> 
+          </button>
+        </nav>
+
+    <main class="content">
+      <article class="case">
+        <a class="back-link" href="../index.html#work">← Back to selected work</a>
+
+        <header class="case-hero">
+          <p class="eyebrow">GRC · Cloud · Independent project</p>
+          <h1 class="case-title">AWS IAM GRC Risk Assessment</h1>
+          <p class="case-summary">
+            A hands-on governance, risk, and compliance assessment of the identity and access controls in my AWS IAM
+            lab, evaluated against NIST SP 800-53.
+          </p>
+
+          <dl class="case-facts">
+            <div><dt>Type</dt><dd>Independent project</dd></div>
+            <div><dt>Framework</dt><dd>NIST SP 800-53</dd></div>
+            <div><dt>Focus</dt><dd>Control assessment, risk, POA&amp;M</dd></div>
+            <div>
+              <dt>Code</dt>
+              <dd>
+                <a href="https://github.com/lidyakidanework-png/aws-iam-grc-risk-assessment" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section">
+          <h2>Overview</h2>
+          <p>
+            This is phase two of my <a href="aws-iam-rbac-lab.html">AWS IAM RBAC Security Lab</a>. After building the
+            access controls, I assessed them from a GRC perspective: three IAM controls (role-based access control,
+            least privilege, and MFA) evaluated against the NIST SP 800-53 Access Control and Identification &amp;
+            Authentication families.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Objectives</h2>
+          <ul class="case-list">
+            <li>Identify AWS IAM risks</li>
+            <li>Evaluate access controls and permissions</li>
+            <li>Assess risk by likelihood and business impact</li>
+            <li>Map controls to NIST SP 800-53</li>
+            <li>Document remediation and track open risks</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Scope</h2>
+          <ul class="case-list">
+            <li>Least privilege and excessive permissions</li>
+            <li>Multi-factor authentication</li>
+            <li>User and group access management</li>
+            <li>Access to Amazon S3 resources</li>
+            <li>Security control documentation and remediation planning</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Methodology</h2>
+          <ol class="case-list">
+            <li><strong>Review:</strong> inventoried IAM users, groups, and attached policies.</li>
+            <li><strong>Test:</strong> signed in as each user and recorded allowed and denied actions.</li>
+            <li><strong>Document evidence:</strong> logged 17 evidence items (E-001 to E-017), each linked to a risk and control.</li>
+            <li><strong>Gap assessment:</strong> rated each control Effective, Partially Validated, or Not Effective.</li>
+            <li><strong>Score risk:</strong> likelihood (1–5) × impact (1–5). Low 1–4, Moderate 5–14, High 15–25.</li>
+            <li><strong>Plan remediation:</strong> documented POA&amp;M entries with target dates and closure evidence.</li>
+          </ol>
+        </section>
+
+        <section class="case-section">
+          <h2>Controls assessed</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Control</th><th>Name</th><th>Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>AC-2</td><td>Account Management</td><td>In scope</td></tr>
+                <tr><td>AC-3</td><td>Access Enforcement</td><td>In scope</td></tr>
+                <tr><td>AC-6</td><td>Least Privilege</td><td>In scope</td></tr>
+                <tr><td>IA-2</td><td>Identification &amp; Authentication</td><td>In scope</td></tr>
+                <tr><td>AU-2</td><td>Event Logging</td><td><span class="badge badge-muted">Future work</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Findings</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Control</th><th>Result</th><th>Gap</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>F-001</td><td>Role-based access control</td>
+                  <td><span class="badge badge-good">Effective</span></td>
+                  <td>None identified in testing</td>
+                </tr>
+                <tr>
+                  <td>F-002</td><td>Least privilege</td>
+                  <td><span class="badge badge-good">Effective for tested actions</span></td>
+                  <td>No comprehensive permission review; custom S3 policy resource scope needs validation</td>
+                </tr>
+                <tr>
+                  <td>F-003</td><td>Multi-factor authentication</td>
+                  <td><span class="badge badge-warn">Partially validated</span></td>
+                  <td>MFA confirmed for the admin account only; remaining users not verified</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Risk register</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Risk</th><th>Inherent</th><th>Proposed residual</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>R-001</td><td>Excessive IAM permissions</td><td>12 · Moderate</td><td>8</td><td><span class="badge badge-warn">Open</span></td></tr>
+                <tr><td>R-002</td><td>Inadequate MFA coverage</td><td>12 · Moderate</td><td>8</td><td><span class="badge badge-warn">Open</span></td></tr>
+                <tr><td>R-003</td><td>Insufficient audit logging &amp; monitoring</td><td>12 · Moderate</td><td>12</td><td><span class="badge badge-muted">Not yet assessed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Remediation plan (POA&amp;M)</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Addresses</th><th>Action</th><th>Target</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PA-001</td><td>F-002 / R-001</td>
+                  <td>Review all IAM policies and group permissions, validate the custom S3 policy's resource scope, and restrict access to job requirements</td>
+                  <td>Dec 20, 2026</td><td><span class="badge badge-warn">Open</span></td>
+                </tr>
+                <tr>
+                  <td>PA-002</td><td>F-003 / R-002</td>
+                  <td>Verify MFA for all users, enable it where missing, and require it for privileged accounts</td>
+                  <td>Dec 16, 2026</td><td><span class="badge badge-warn">Open</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Limitations &amp; next steps</h2>
+          <ul class="case-list">
+            <li>MFA was verified for the admin account only. Next step: verify MFA for all IAM users.</li>
+            <li>Audit logging (R-003) was identified as a risk but was out of scope and not yet tested.</li>
+          </ul>
+          <!-- TODO: add lessons learned in my own words -->
+        </section>
+
+        <section class="case-section">
+          <h2>Deliverables</h2>
+          <ul class="case-list">
+            <li><strong>Risk assessment report (PDF):</strong> scope, methodology, results, remediation, and limitations</li>
+            <li><strong>Risk assessment workbook (Excel):</strong> risk register, evidence log, findings and gap assessment, POA&amp;M, and heat map</li>
+          </ul>
+          <p>Both are available in the GitHub repository.</p>
+        </section>
+
+        <footer class="case-cta">
+          <a class="btn btn-pink" href="https://github.com/lidyakidanework-png/aws-iam-grc-risk-assessment" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="aws-iam-rbac-lab.html">← Previous project: RBAC Security Lab</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
