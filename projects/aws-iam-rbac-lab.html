@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWS IAM RBAC Security Lab | Lidya Kidane</title>
+    <meta
+      name="description"
+      content="Case study: implementing and testing role-based access control, least privilege, and MFA in AWS IAM."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/case-study.css" />
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body>
+    
+     <nav class="sidebar" aria-label="Main navigation">
+          <a class="sidebar-brand" href="../index.html">
+            <span class="brand-mark">LK</span>
+            <span class="nav-label">Digital Frontier</span>
+          </a> 
+
+          <ul class="nav-list">
+            <li>
+                <a class="nav-link" href="../index.html">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+                    <span class="nav-label">Home</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link active" href="../projects.html" aria-current="page">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                    <span class="nav-label">Projects</span>
+                </a>
+            </li>
+
+            <li class="nav-divider" aria-hidden="true"></li>
+
+            <li>
+               <a class="nav-link" href="../cybersecurity.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg> 
+          <span class="nav-label">Cybersecurity</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="../grc-risk.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>
+        <span class="nav-label">GRC &amp; Risk</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="../ai-innovation.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg>
+        <span class="nav-label">AI &amp; Innovation</span>
+      </a>
+    </li>
+
+    <li class="nav-divider" aria-hidden="true"></li>
+
+    <li>
+      <a class="nav-link" href="../about.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span class="nav-label">About Me</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" href="../resume.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        <span class="nav-label">Resume</span>
+      </a>  
+    </li>
+     <li>
+      <a class="nav-link" href="../contact.html">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6"/></svg>
+        <span class="nav-label">Contact</span>
+      </a>  
+    </li>
+          </ul>
+          <button class="nav-link sidebar-toggle" type="button" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width= "18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+            <span class="nav-label">Keep sidebar open</span> 
+          </button>
+        </nav>
+
+    <main class="content">
+      <article class="case">
+        <a class="back-link" href="../index.html#work">← Back to selected work</a>
+
+        <header class="case-hero">
+          <p class="eyebrow">Cloud Security · IAM · Independent lab project</p>
+          <h1 class="case-title">AWS IAM Role-Based Access Control Security Lab</h1>
+          <p class="case-summary">
+            A simulated organization in AWS where I implemented role-based access control, applied least
+            privilege, enabled MFA, and tested each user's permissions to confirm access worked as intended.
+          </p>
+
+          <dl class="case-facts">
+            <div><dt>Type</dt><dd>Independent lab</dd></div>
+            <div><dt>Platform</dt><dd>Amazon Web Services</dd></div>
+            <div><dt>Focus</dt><dd>IAM, RBAC, least privilege</dd></div>
+            <div>
+              <dt>Code</dt>
+              <dd>
+                <a href="https://github.com/lidyakidanework-png/aws.iam.rbac.security.lab" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section">
+          <h2>Overview</h2>
+          <p>
+            This project demonstrates identity and access management controls in AWS. I built a small simulated
+            organization with four departments, organized users into department-based IAM groups, and assigned
+            permissions according to each role's responsibilities, applying least privilege wherever possible.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Objectives</h2>
+          <ul class="case-list">
+            <li>Create and manage IAM users and groups</li>
+            <li>Implement role-based access control using IAM groups</li>
+            <li>Apply AWS managed and custom IAM policies</li>
+            <li>Configure multi-factor authentication (MFA)</li>
+            <li>Test user permissions to validate access controls</li>
+            <li>Identify and troubleshoot permission issues</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Tools &amp; technologies</h2>
+          <ul class="tool-list tool-list-dark">
+            <li>AWS IAM</li>
+            <li>IAM users &amp; groups</li>
+            <li>AWS managed policies</li>
+            <li>Custom IAM policy</li>
+            <li>Multi-factor authentication</li>
+            <li>Amazon S3</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Implementation</h2>
+          <p>
+            Each user was assigned to a department group, and permissions were attached to the group rather than
+            to individual users, so access follows the role, not the person.
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>User</th><th>Department</th><th>IAM group</th><th>Access level</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>John</td><td>IT</td><td>IT-Admin</td><td>Administrator Access</td></tr>
+                <tr><td>Alex</td><td>Marketing</td><td>Marketing</td><td>Custom S3 read-only policy</td></tr>
+                <tr><td>Emily</td><td>Sales</td><td>Sales</td><td>AWS managed ReadOnlyAccess</td></tr>
+                <tr><td>Mike</td><td>Finance</td><td>Finance</td><td>Billing Access</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Security considerations</h2>
+          <ul class="case-list">
+            <li><strong>Least privilege:</strong> each group received only the access its role required, wherever possible.</li>
+            <li><strong>Group-based access:</strong> permissions were managed through groups instead of individual users.</li>
+            <li><strong>Custom policy:</strong> a custom S3 read-only policy allowed Marketing to view data without changing it.</li>
+            <li><strong>MFA:</strong> multi-factor authentication was enabled as an additional control.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Testing &amp; results</h2>
+          <p>I signed in as each IAM user and tested both allowed and denied actions.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>User</th><th>Test</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>John</td><td>Administrative access</td><td>Successful</td></tr>
+                <tr><td>Alex</td><td>View the S3 bucket, then attempt an upload</td><td>Read access allowed; upload denied</td></tr>
+                <tr><td>Mike</td><td>Finance permissions</td><td>Access matched assigned permissions</td></tr>
+                <tr><td>Emily</td><td>Sales read-only permissions</td><td>Read-only access validated</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Screenshots</h2>
+          <div class="figure-grid">
+            <figure>
+              <img src="../assets/images/rbac-lab/iam-user-groups.jpg" alt="AWS IAM console showing the four department user groups" loading="lazy" />
+              <figcaption>Department-based IAM groups</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/images/rbac-lab/s3-read-only-policy.jpg" alt="Custom IAM policy granting read-only access to Amazon S3" loading="lazy" />
+              <figcaption>Custom S3 read-only policy</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/images/rbac-lab/mfa-enabled-john.admin.jpg" alt="MFA enabled on the John admin IAM user" loading="lazy" />
+              <figcaption>MFA enabled</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/images/rbac-lab/admin-s3-upload-success.jpg" alt="Successful S3 upload by the admin user" loading="lazy" />
+              <figcaption>Admin upload: allowed</figcaption>
+            </figure>
+            <figure>
+              <img src="../assets/images/rbac-lab/alex-upload-access-denied.jpg" alt="Access denied error when the Marketing user Alex tries to upload to S3" loading="lazy" />
+              <figcaption>Marketing upload: denied, as intended</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Lessons learned</h2>
+          <!-- TODO: add a specific challenge I ran into and how I solved it -->
+          <p>
+            This lab gave me hands-on experience with role-based access control in AWS IAM. The biggest takeaway:
+            verifying a user's effective access through testing matters more than trusting the policy configuration
+            alone. Testing denied actions, like Alex's blocked upload, is what proves least privilege is actually working.
+          </p>
+        </section>
+
+        <footer class="case-cta">
+          <a class="btn btn-pink" href="https://github.com/lidyakidanework-png/aws.iam.rbac.security.lab" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          <a class="btn btn-ghost" href="aws-iam-grc-risk-assessment.html">Next project: GRC Risk Assessment →</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>
