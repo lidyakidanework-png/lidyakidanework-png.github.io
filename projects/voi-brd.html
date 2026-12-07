@@ -1,0 +1,188 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VOI Screening Approval BRD | Lidya Kidane</title>
+    <meta
+      name="description"
+      content="Case study: a business requirements document to reduce Verification of Income screening approval times while keeping approval controls in place."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/layout.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <link rel="stylesheet" href="../assets/css/case-study.css" />
+    <script src="../assets/js/nav.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
+  </head>
+  <body data-page="projects" data-root="../">
+    <main class="content">
+      <article class="case">
+        <a class="back-link" href="../index.html#work">← Back to selected work</a>
+
+        <header class="case-hero">
+          <p class="eyebrow">Business Analysis · Process Improvement · Independent project</p>
+          <h1 class="case-title">Business Requirements Document: Faster VOI Screening Approvals</h1>
+          <p class="case-summary">
+            A BRD for reducing Verification of Income (VOI) screening approval times from 2–3 weeks to one week or
+            less, while keeping existing approval controls in place.
+          </p>
+
+          <dl class="case-facts">
+            <div><dt>Type</dt><dd>Independent project</dd></div>
+            <div><dt>Deliverable</dt><dd>BRD v1.0 + IT support template</dd></div>
+            <div><dt>Focus</dt><dd>Requirements, process improvement</dd></div>
+            <div>
+              <dt>Document</dt>
+              <dd><a href="../assets/docs/voi-brd.pdf" target="_blank" rel="noopener noreferrer">Read the BRD (PDF) ↗</a></dd>
+            </div>
+          </dl>
+        </header>
+
+        <section class="case-section">
+          <h2>The business problem</h2>
+          <p>
+            A centralized support team processes VOI and screening approvals across multiple properties. High request
+            volume and limited visibility into request status stretched approvals to around 2–3 weeks. That slowed
+            leasing, created extra follow-up work for property teams, frustrated applicants, and risked losing
+            qualified applicants, with a direct effect on occupancy and revenue.
+          </p>
+        </section>
+
+        <section class="case-section">
+          <h2>Objectives</h2>
+          <ul class="case-list">
+            <li>Reduce average turnaround time for VOI screening approvals</li>
+            <li>Streamline the submission, review, and approval workflow</li>
+            <li>Reduce the number of qualified applicants lost to long approval times</li>
+            <li>Support occupancy and revenue goals with a faster leasing process</li>
+            <li>Create a process that scales as ticket volume grows across properties</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Scope</h2>
+          <div class="scope-grid">
+            <div class="scope-box scope-in">
+              <h3>In scope</h3>
+              <ul class="case-list">
+                <li>Review of the current submission and review process</li>
+                <li>Prioritization criteria for request routing</li>
+                <li>Status visibility for leasing teams</li>
+                <li>Fewer manual follow-ups, clearer communication</li>
+                <li>Performance measurement and reporting</li>
+              </ul>
+            </div>
+            <div class="scope-box scope-out">
+              <h3>Out of scope</h3>
+              <ul class="case-list">
+                <li>Staffing or organizational changes</li>
+                <li>Final approval or denial decisions</li>
+                <li>Changes to income or screening criteria</li>
+                <li>Leasing policies unrelated to VOI</li>
+                <li>Replacing the support team's responsibilities</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Stakeholders</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Stakeholder</th><th>Role / interest</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Leasing agents</td><td>Submit requests, communicate with applicants, and track approval progress</td></tr>
+                <tr><td>Help desk VOI/screening team</td><td>Review requests, verify documentation, and process approvals</td></tr>
+                <tr><td>Applicants</td><td>Provide income documentation; directly affected by approval times</td></tr>
+                <tr><td>Help desk management</td><td>Oversee workload capacity, process improvements, and service levels</td></tr>
+                <tr><td>Property managers</td><td>Monitor leasing performance and escalate delayed approvals</td></tr>
+                <tr><td>Regional managers</td><td>Track trends across properties and align improvements with business goals</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Functional requirements</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>FR-1</td><td>Require complete documentation (income proof, employer info) at submission to prevent back-and-forth delays</td><td><span class="badge badge-good">Must have</span></td></tr>
+                <tr><td>FR-2</td><td>Categorize requests by priority: clear-pass cases, incomplete documentation, and cases needing additional review</td><td><span class="badge badge-good">Must have</span></td></tr>
+                <tr><td>FR-3</td><td>Give leasing agents visibility into request status throughout the review</td><td><span class="badge badge-good">Must have</span></td></tr>
+                <tr><td>FR-4</td><td>Define a target turnaround time for standard approvals: one week maximum</td><td><span class="badge badge-good">Must have</span></td></tr>
+                <tr><td>FR-5</td><td>Notify leasing teams when status changes, documents are needed, or review is complete</td><td><span class="badge badge-muted">Should have</span></td></tr>
+                <tr><td>FR-6</td><td>Log volume and turnaround time by property to identify recurring bottlenecks</td><td><span class="badge badge-muted">Should have</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>Non-functional requirements</h2>
+          <ul class="case-list">
+            <li><strong>Timeliness:</strong> speed up simple, low-risk cases without slowing complex ones.</li>
+            <li><strong>Usability:</strong> leasing agents can check status without help desk training.</li>
+            <li><strong>Auditability:</strong> keep an audit trail of approval decisions, status changes, user actions, and timestamps to support compliance and dispute resolution.</li>
+            <li><strong>Scalability:</strong> the process holds up as ticket volume grows across all properties.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Assumptions &amp; constraints</h2>
+          <ul class="case-list">
+            <li>Leasing agents can access a shared ticketing system to submit and track requests.</li>
+            <li>The VOI/screening team keeps ownership of final approval decisions.</li>
+            <li>Income and screening criteria stay the same; this initiative changes the workflow, not the rules.</li>
+            <li>The solution works within the existing ticketing system, with current staffing levels.</li>
+          </ul>
+        </section>
+
+        <section class="case-section">
+          <h2>Success criteria</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Metric</th><th>Target</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Turnaround for clear-pass cases</td><td>Within 2–3 business days</td></tr>
+                <tr><td>Turnaround for all VOI cases</td><td>Within 5 business days</td></tr>
+                <tr><td>Requests exceeding SLA timelines</td><td>Less than 15% of total volume</td></tr>
+                <tr><td>Delay-related complaints</td><td>Reduced by 50% within 90 days of implementation</td></tr>
+                <tr><td>Status visibility</td><td>Leasing teams can see current status without manual follow-up</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="case-section">
+          <h2>IT support response template</h2>
+          <p>
+            Alongside the BRD, I wrote a support response template for access issues. It gathers the right details
+            up front (which system, which device, what error appears, which network, and when the issue started),
+            walks the user through first troubleshooting steps like a password reset, clearing the browser cache, or
+            trying another browser or device, and sets clear expectations for escalation.
+          </p>
+        </section>
+
+        <footer class="case-cta">
+          <a class="btn btn-pink" href="../assets/docs/voi-brd.pdf" target="_blank" rel="noopener noreferrer">Read the full BRD (PDF) ↗</a>
+          <a class="btn btn-ghost" href="aws-iam-grc-risk-assessment.html">← Previous project: GRC Risk Assessment</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

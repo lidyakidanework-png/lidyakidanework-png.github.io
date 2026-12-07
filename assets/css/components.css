@@ -270,3 +270,19 @@
   font-size: 12px;
   font-weight: 600;
 }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+/* Only make the featured project wider on big screens */
+@media (min-width: 1000px) {
+  .project-card.featured {
+    grid-column: span 2;
+  }
+}
+
+.project-card.wide {
+  grid-column: 1 / -1;
+} 

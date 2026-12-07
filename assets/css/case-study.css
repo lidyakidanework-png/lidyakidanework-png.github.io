@@ -213,3 +213,31 @@
   background: rgba(248, 245, 248, 0.08);
   color: var(--text-muted);
 }
+
+/* ===== In scope / out of scope ===== */
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.scope-box {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: rgba(248, 245, 248, 0.05);
+  border: 1px solid rgba(248, 245, 248, 0.1);
+}
+
+.scope-box h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.scope-in h3 {
+  color: var(--color-cyan);
+}
+
+.scope-out h3 {
+  color: var(--color-blush);
+}
