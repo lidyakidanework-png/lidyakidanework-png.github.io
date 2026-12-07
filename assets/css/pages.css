@@ -75,3 +75,60 @@
   line-height: 1.6;
   color: var(--text-muted);
 } 
+
+/* ===== Stacked items (resume entries) ===== */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.resume-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: rgba(248, 245, 248, 0.05);
+  border: 1px solid rgba(248, 245, 248, 0.1);
+}
+
+.resume-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.resume-item h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.resume-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.resume-item ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.6;
+  color: rgba(248, 245, 248, 0.82);
+}
+
+.resume-item li::marker {
+  color: var(--color-blush);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
