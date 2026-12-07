@@ -77,7 +77,7 @@ function buildNav() {
     <nav class="sidebar" id="site-nav" aria-label="Main navigation">
       <a class="sidebar-brand" href="${root}index.html">
         <span class="brand-mark">LK</span>
-        <span class="nav-label">Digital Frontier</span>
+        <span class="nav-label">Lidya Kidane</span>
       </a>
       <ul class="nav-list">${groupsHtml}</ul>
       <button class="nav-link sidebar-toggle" type="button" aria-pressed="false">
