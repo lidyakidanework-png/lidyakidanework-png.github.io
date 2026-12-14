@@ -158,14 +158,62 @@
         </section>
 
         <section class="case-section">
-          <h2>Lessons learned</h2>
-          <!-- TODO: add a specific challenge I ran into and how I solved it -->
-          <p>
-            This lab gave me hands-on experience with role-based access control in AWS IAM. The biggest takeaway:
-            verifying a user's effective access through testing matters more than trusting the policy configuration
-            alone. Testing denied actions, like Alex's blocked upload, is what proves least privilege is actually working.
-          </p>
-        </section>
+  <h2>Challenge: knowing what a test proves</h2>
+  <p>
+    While validating restrictions with the Finance user (Mike.Finance), I received Access Denied responses for IAM
+    administrative actions, including <code>iam:GetAccountSummary</code>, <code>iam:ListAccountAliases</code>, and
+    <code>iam:ListMFADevices</code>. The key was distinguishing what those results actually demonstrated: they
+    validated restrictions on IAM administrative actions, not S3 access.
+  </p>
+  <p>
+    Instead of treating every Access Denied response as proof of least privilege across the environment, I evaluated
+    each result against the specific permission being tested, and documented IAM API restrictions separately from S3
+    access testing.
+  </p>
+</section>
+
+<section class="case-section">
+  <h2>Challenge: knowing what a test proves</h2>
+  <p>
+    While validating restrictions with the Finance user (Mike.Finance), I received Access Denied responses for IAM
+    administrative actions, including <code>iam:GetAccountSummary</code>, <code>iam:ListAccountAliases</code>, and
+    <code>iam:ListMFADevices</code>. The key was distinguishing what those results actually demonstrated: they
+    validated restrictions on IAM administrative actions, not S3 access.
+  </p>
+  <p>
+    Instead of treating every Access Denied response as proof of least privilege across the environment, I evaluated
+    each result against the specific permission being tested, and documented IAM API restrictions separately from S3
+    access testing.
+  </p>
+</section>
+
+<section class="case-section">
+  <h2>Challenge: knowing what a test proves</h2>
+  <p>
+    While validating restrictions with the Finance user (Mike.Finance), I received Access Denied responses for IAM
+    administrative actions, including <code>iam:GetAccountSummary</code>, <code>iam:ListAccountAliases</code>, and
+    <code>iam:ListMFADevices</code>. The key was distinguishing what those results actually demonstrated: they
+    validated restrictions on IAM administrative actions, not S3 access.
+  </p>
+  <p>
+    Instead of treating every Access Denied response as proof of least privilege across the environment, I evaluated
+    each result against the specific permission being tested, and documented IAM API restrictions separately from S3
+    access testing.
+  </p>
+</section>
+
+<section class="case-section">
+  <h2>Lessons learned</h2>
+  <p>
+    This lab gave me hands on experience with role-based access control in AWS IAM. The biggest takeaway: verifying a
+    user's effective access through testing matters more than trusting the policy configuration alone, and each test
+    only proves what it specifically checks. Alex's blocked upload confirmed one restriction; confirming least
+    privilege across the environment takes testing each permission that matters.
+  </p>
+  <p>
+    <strong>Security testing requires understanding exactly what each test validates before drawing conclusions.</strong>
+  </p>
+</section>
 
         <footer class="case-cta">
           <a class="btn btn-pink" href="https://github.com/lidyakidanework-png/aws.iam.rbac.security.lab" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
