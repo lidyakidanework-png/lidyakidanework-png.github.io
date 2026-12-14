@@ -164,3 +164,10 @@
   color: var(--text-muted);
 }
 
+.hero-title .gradient-text {
+  font-style: italic;
+  padding-right: 0.1em;
+  padding-bottom: 0.12em; 
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
